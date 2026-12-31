@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d2b">
+<title>A Little Garden for Aditi 🌷</title>
+<style>
+:root{--pink:#ff8db8;--lav:#c8a7ff;--cream:#fff5e9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,serif;background:radial-gradient(circle at 20% 10%,#56305f 0,transparent 35%),radial-gradient(circle at 85% 80%,#3d285e 0,transparent 35%),linear-gradient(135deg,#100b22,#241334 55%,#120d27);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:38px 38px}
+.wrap{width:min(760px,92%);margin:auto;padding:46px 0 70px;text-align:center;position:relative}
+.eyebrow{letter-spacing:5px;text-transform:uppercase;font:11px Arial;color:#e9b6d0}
+h1{font-size:clamp(43px,9vw,78px);line-height:1;margin:18px 0 12px;color:#ffe2ef;text-shadow:0 0 28px #ff8db877}
+.subtitle{font:15px Arial;line-height:1.7;color:#e4d5e9;max-width:510px;margin:0 auto 28px}
+.flower{font-size:55px;display:inline-block;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 15px #ff91c4)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
+.card{background:#ffffff0d;border:1px solid #ffffff25;backdrop-filter:blur(12px);border-radius:25px;padding:25px;margin:22px auto;box-shadow:0 18px 60px #0003}
+button{border:0;border-radius:999px;padding:14px 23px;margin:8px;background:linear-gradient(120deg,#ff8db8,#c49bff);color:#24112d;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 7px 25px #dc8db844;transition:.25s}
+button:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.surprise{display:none;text-align:left;line-height:1.8;color:#f9eaf3;animation:appear .7s ease}
+.surprise.show{display:block}
+.surprise h2{color:#ffc1dc;text-align:center}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.flower-row{font-size:30px;letter-spacing:7px;text-align:center;margin:14px}
+.note{font-style:italic;text-align:center;font-size:18px;color:#ffe0ed}
+.footer{font:11px Arial;letter-spacing:2px;color:#bca9c9;margin-top:38px}
+.petal{position:fixed;top:-30px;z-index:0;pointer-events:none;animation:fall linear forwards;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(420deg);opacity:.1}}
+.wrap>*{position:relative;z-index:1}
+.small{font:12px Arial;color:#cdbbd4}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">a tiny little surprise, made with care</div>
+  <div class="flower" aria-hidden="true">💐</div>
+  <h1>Happy Birthday,<br>Aditi!</h1>
+  <p class="subtitle">Today deserves a little extra sparkle, a garden full of flowers, and a reminder that you make the world around you brighter. 🌷</p>
+  <div class="card">
+    <p class="note">“Some people are like flowers — they make ordinary days feel beautiful.”</p>
+    <div class="flower-row" aria-hidden="true">🌸 🌷 🌼 🌹 🌻</div>
+    <p class="small">Your birthday garden has three little surprises waiting…</p>
+    <button onclick="playSong()" id="songButton" aria-pressed="false">♫ Play your birthday song</button>
+    <p class="small" id="songStatus" aria-live="polite">A little tune, just for you.</p>
+    <button onclick="reveal(1)">Open surprise 1 · A flower for you</button>
+    <section id="s1" class="surprise">
+      <h2>🌷 A bouquet, just for you</h2>
+      <div class="flower-row">🌹 🌸 🌷 💐 🌼</div>
+      <p>If I could send you a real bouquet through this screen, it would be the prettiest one I could find. Until then, here's a whole digital garden to brighten your day. May your year bloom with happy moments, lovely memories, and beautiful surprises.</p>
+    </section>
+    <hr style="border:0;border-top:1px solid #ffffff20;margin:22px 0">
+    <button onclick="reveal(2)">Open surprise 2 · A little wish</button>
+    <section id="s2" class="surprise">
+      <h2>✨ A wish for your new year</h2>
+      <p>May you always have reasons to smile, courage for every new adventure, people who appreciate you, and days that feel as lovely as your favourite flowers. Keep being your wonderful self, Aditi!</p>
+      <p class="note">More laughter. More adventures. More reasons to celebrate. 💗</p>
+    </section>
+    <hr style="border:0;border-top:1px solid #ffffff20;margin:22px 0">
+    <button onclick="reveal(3)">Open surprise 3 · The final note</button>
+    <section id="s3" class="surprise">
+      <h2>💌 One last thing…</h2>
+      <p>Happy Birthday once again, Aditi! I hope this small page brings a smile to your face. Thanks for being a lovely friend. Enjoy your day, collect beautiful memories, eat something delicious, and let the celebrations be as bright as you are.</p>
+      <div class="flower-row">🎂 💗 🎀 🌸</div>
+      <p class="note">Have the happiest birthday! — Naitik</p>
+    </section>
+  </div>
+  <div class="footer">A LITTLE WEBSITE MADE WITH GOOD WISHES · CREATED BY NAITIK GUPTA</div>
+</main>
+<script>
+function reveal(n){
+ const el=document.getElementById('s'+n);
+ el.classList.toggle('show');
+ if(el.classList.contains('show')) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const petals=['🌸','🌷','💮','✨'];
+function makePetal(){
+ const p=document.createElement('span');p.className='petal';
+ p.textContent=petals[Math.floor(Math.random()*petals.length)];
+ p.style.left=Math.random()*100+'vw';p.style.fontSize=(13+Math.random()*17)+'px';
+ p.style.animationDuration=(7+Math.random()*8)+'s';
+ document.body.appendChild(p);setTimeout(()=>p.remove(),16000);
+}
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(makePetal,650);
+let songContext=null,songTimer=null;
+const songNotes=[[392,1],[392,1],[440,2],[392,2],[523,2],[494,3],[392,1],[392,1],[440,2],[392,2],[587,2],[523,3],[392,1],[392,1],[784,2],[659,2],[523,2],[494,2],[440,3],[698,1],[698,1],[659,2],[523,2],[587,2],[523,3]];
+async function playSong(){
+ const button=document.getElementById('songButton');
+ const status=document.getElementById('songStatus');
+ if(songContext){
+  clearTimeout(songTimer);await songContext.close();songContext=null;
+  button.textContent='♫ Play your birthday song';button.setAttribute('aria-pressed','false');status.textContent='Song stopped. Tap to play it again.';return;
+ }
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass){status.textContent='Your browser does not support the birthday tune.';return;}
+ songContext=new AudioContextClass();
+ if(songContext.state==='suspended') await songContext.resume();
+ let start=songContext.currentTime+0.08;
+ const beat=0.38;
+ for(const [frequency,beats] of songNotes){
+  const oscillator=songContext.createOscillator(),gain=songContext.createGain();
+  oscillator.type='sine';oscillator.frequency.value=frequency;
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(0.16,start+0.025);
+  gain.gain.setValueAtTime(0.16,start+beat*beats-0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+beat*beats);
+  oscillator.connect(gain);gain.connect(songContext.destination);
+  oscillator.start(start);oscillator.stop(start+beat*beats);
+  start+=beat*beats+0.035;
+ }
+ button.textContent='♫ Stop birthday song';button.setAttribute('aria-pressed','true');status.textContent='Playing a birthday tune for you!';
+ songTimer=setTimeout(async()=>{if(songContext){await songContext.close();songContext=null;}button.textContent='♫ Play your birthday song';button.setAttribute('aria-pressed','false');status.textContent='Hope you enjoyed your birthday tune!';},(start-songContext.currentTime)*1000+100);
+}
+</script>
+</body>
+</html>
